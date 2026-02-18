@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+@layer theme {
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+    --lavender-gold: #c9a961;
+    --lavender-cream: #f5ebe0;
+    --lavender-dark: #3d2817;
+    --lavender-brown: #8b5e3c;
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-lavender-gold: var(--lavender-gold);
+    --color-lavender-cream: var(--lavender-cream);
+    --color-lavender-dark: var(--lavender-dark);
+    --color-lavender-brown: var(--lavender-brown);
+    --font-sans: 'Roboto', sans-serif;
+    --font-mono: 'Courier New', monospace;
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    font-family: 'Roboto', sans-serif !important;
+  }
+  
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.4s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.35s ease-out forwards;
+}
+
+/* Gold accent utilities */
+.bg-gold { background-color: #c9a961; }
+.text-gold { color: #c9a961; }
+.border-gold { border-color: #c9a961; }
+.ring-gold { --tw-ring-color: #c9a961; }
+.hover\:bg-gold:hover { background-color: #c9a961; }
+.hover\:text-gold:hover { color: #c9a961; }
+
+/* Smooth transitions */
+.transition-smooth { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+.dark body {
+  background: #111827;
+  color: #f9fafb;
+}
+
+.dark .bg-gray-100 {
+  background-color: #1f2937;
+}
